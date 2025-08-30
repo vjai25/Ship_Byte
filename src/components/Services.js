@@ -2,60 +2,141 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import styled from 'styled-components';
 import { 
-  HiTruck, 
-  HiGlobe, 
-  HiShieldCheck, 
-  HiLightningBolt,
-  HiCube,
-  HiChartBar,
+  HiCheck,
+  HiArrowRight,
   HiCog,
-  HiDocumentText
+  HiPrinter,
+  HiClipboardList
 } from 'react-icons/hi';
 
 const ServicesSection = styled.section`
   padding: 6rem 2rem;
-  background: var(--bg-secondary);
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  position: relative;
+  overflow: hidden;
 `;
 
 const Container = styled.div`
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
 `;
 
-const SectionHeader = styled.div`
-  text-align: center;
-  margin-bottom: 4rem;
-`;
-
-const SectionTitle = styled(motion.h2)`
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 1rem;
-`;
-
-const SectionSubtitle = styled(motion.p)`
-  font-size: 1.25rem;
-  color: var(--text-secondary);
-  max-width: 600px;
-  margin: 0 auto;
-  line-height: 1.6;
-`;
-
-const ServicesGrid = styled.div`
+const ServicesContent = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  margin-top: 3rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-top: 2rem;
+  
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    text-align: center;
+  }
 `;
 
-const ServiceCard = styled(motion.div)`
-  background: white;
-  padding: 2.5rem 2rem;
+const LeftContent = styled.div`
+  z-index: 2;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #3b82f6, #8b82f6);
+    border-radius: 50%;
+    opacity: 0.1;
+    z-index: -1;
+  }
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #8b5cf6, #f59e0b);
+    border-radius: 50%;
+    opacity: 0.1;
+    z-index: -1;
+  }
+`;
+
+const MainTitle = styled(motion.div)`
+  position: relative;
+  margin-bottom: 1rem;
+  
+  .title-line {
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 700;
+    color: #1f2937;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    
+    &:nth-child(2) {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  }
+  
+  .highlight-box {
+    position: absolute;
+    top: 50%;
+    right: -20px;
+    transform: translateY(-50%);
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+`;
+
+const Description = styled(motion.div)`
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 20px;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border-color);
-  transition: all 0.3s ease;
+  padding: 2rem;
+  margin-bottom: 3rem;
+  position: relative;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  
+  &::before {
+    content: '💡';
+    position: absolute;
+    top: -15px;
+    left: 20px;
+    font-size: 2rem;
+    background: white;
+    border-radius: 50%;
+    padding: 0.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+  
+  .description-text {
+    font-size: 1.25rem;
+    color: #4b5563;
+    line-height: 1.6;
+    margin: 0;
+    font-weight: 500;
+  }
+`;
+
+const FeaturesContainer = styled(motion.div)`
+  background: white;
+  border-radius: 25px;
+  padding: 1rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   position: relative;
   overflow: hidden;
   
@@ -66,106 +147,339 @@ const ServiceCard = styled(motion.div)`
     left: 0;
     right: 0;
     height: 4px;
-    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-    transform: scaleX(0);
-    transition: transform 0.3s ease;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6, #f59e0b);
+  }
+`;
+
+const FeaturesGrid = styled.div`
+  display: grid;
+  gap: 1rem;
+`;
+
+const FeatureItem = styled(motion.div)`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.6));
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
   }
   
   &:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-xl);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
     
     &::before {
-      transform: scaleX(1);
+      opacity: 0.05;
+    }
+    
+    .feature-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+  }
+  
+  .feature-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+  
+  .feature-content {
+    flex: 1;
+    
+    h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 0.3rem;
+    }
+    
+    p {
+      color: #4b5563;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      margin: 0;
     }
   }
 `;
 
-const ServiceIcon = styled.div`
-  width: 70px;
-  height: 70px;
-  background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1.5rem;
-  
-  svg {
-    color: white;
-    font-size: 2rem;
-  }
-`;
-
-const ServiceTitle = styled.h3`
-  font-size: 1.5rem;
+const CTAButton = styled(motion.button)`
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 8px;
   font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 1rem;
-`;
-
-const ServiceDescription = styled.p`
-  color: var(--text-secondary);
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
-`;
-
-const ServiceFeatures = styled.ul`
-  list-style: none;
-  padding: 0;
-`;
-
-const ServiceFeature = styled.li`
-  color: var(--text-light);
-  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  cursor: pointer;
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  transition: all 0.3s ease;
+  margin-top: 1.5rem;
+  
+  &:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+`;
+
+const RightContent = styled.div`
+  position: relative;
+  height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  @media (max-width: 1024px) {
+    height: 400px;
+  }
+`;
+
+const LaptopContainer = styled(motion.div)`
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  height: 400px;
+`;
+
+const Laptop = styled.div`
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  height: 280px;
+  background: #1f2937;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
   
   &::before {
-    content: '✓';
-    color: var(--secondary-color);
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px;
+    height: 20px;
+    background: #374151;
+    border-radius: 0 0 8px 8px;
+  }
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 10px;
+    background: #6b7280;
+    border-radius: 5px;
+  }
+`;
+
+const LaptopScreen = styled.div`
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+`;
+
+const DashboardHeader = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+`;
+
+const GearIcon = styled(motion.div)`
+  width: 40px;
+  height: 40px;
+  background: #3b82f6;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.2rem;
+`;
+
+const ShippingLabel = styled(motion.div)`
+  background: white;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  
+  .label-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+  
+  .brand-logo {
     font-weight: bold;
+    color: var(--primary-color);
+  }
+  
+  .cod-amount {
+    background: var(--secondary-color);
+    color: white;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-weight: bold;
+  }
+  
+  .barcode {
+    background: #f3f4f6;
+    padding: 0.3rem;
+    border-radius: 4px;
+    font-family: monospace;
+    margin: 0.5rem 0;
+  }
+  
+  .item-details {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 0.5rem;
+    margin-top: 0.5rem;
+  }
+`;
+
+const DashboardCards = styled.div`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+`;
+
+const DashboardCard = styled(motion.div)`
+  background: white;
+  border-radius: 6px;
+  padding: 0.5rem;
+  text-align: center;
+  font-size: 0.6rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  
+  .card-icon {
+    width: 20px;
+    height: 20px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    margin: 0 auto 0.3rem;
+    font-size: 0.8rem;
+  }
+`;
+
+const DashboardList = styled.div`
+  background: white;
+  border-radius: 6px;
+  padding: 0.5rem;
+  font-size: 0.6rem;
+  
+  .list-header {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+  }
+  
+  .list-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid #f3f4f6;
+    
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+`;
+
+const FloatingElements = styled.div`
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+`;
+
+const FloatingCard = styled(motion.div)`
+  position: absolute;
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  font-size: 0.8rem;
+  max-width: 200px;
+  
+  &:nth-child(1) {
+    top: 10%;
+    left: 10%;
+  }
+  
+  &:nth-child(2) {
+    top: 20%;
+    right: 15%;
+  }
+  
+  &:nth-child(3) {
+    bottom: 20%;
+    left: 15%;
   }
 `;
 
 const Services = () => {
-  const services = [
+  const features = [
     {
-      icon: <HiTruck />,
-      title: "Express Shipping",
-      description: "Fast and reliable shipping solutions for time-sensitive deliveries across the globe.",
-      features: ["Same day pickup", "Real-time tracking", "Priority handling", "Express delivery"]
+      title: "Print customized bulk labels"
     },
     {
-      icon: <HiGlobe />,
-      title: "International Freight",
-      description: "Comprehensive international shipping services with customs clearance and documentation.",
-      features: ["Global coverage", "Customs clearance", "Documentation support", "Multi-modal transport"]
+      title: "Automate manifest and label generation"
     },
     {
-      icon: <HiCube />,
-      title: "Warehouse Solutions",
-      description: "Secure storage and inventory management for your goods with advanced tracking systems.",
-      features: ["Secure storage", "Inventory management", "24/7 monitoring", "Climate control"]
-    },
-    {
-      icon: <HiShieldCheck />,
-      title: "Cargo Insurance",
-      description: "Complete protection for your shipments with comprehensive insurance coverage.",
-      features: ["Full coverage", "Quick claims", "Risk assessment", "Peace of mind"]
-    },
-    {
-      icon: <HiChartBar />,
-      title: "Supply Chain Analytics",
-      description: "Data-driven insights to optimize your logistics operations and reduce costs.",
-      features: ["Performance metrics", "Cost analysis", "Route optimization", "Predictive analytics"]
-    },
-    {
-      icon: <HiCog />,
-      title: "Custom Solutions",
-      description: "Tailored logistics solutions designed specifically for your business requirements.",
-      features: ["Custom packaging", "Special handling", "Dedicated support", "Flexible scheduling"]
+      title: "Apply courier rules for bulk shipping"
     }
   ];
 
@@ -174,18 +488,43 @@ const Services = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2
+        staggerChildren: 0.3
       }
     }
   };
 
-  const cardVariants = {
-    hidden: { opacity: 0, y: 50 },
+  const itemVariants = {
+    hidden: { opacity: 0, x: -50 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: {
+        duration: 0.8,
+        ease: "easeOut"
+      }
+    }
+  };
+
+  const laptopVariants = {
+    hidden: { opacity: 0, scale: 0.8, rotateY: -15 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      rotateY: 0,
+      transition: {
+        duration: 1.2,
+        ease: "easeOut"
+      }
+    }
+  };
+
+  const floatingVariants = {
+    hidden: { opacity: 0, y: 30 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.6,
+        duration: 0.8,
         ease: "easeOut"
       }
     }
@@ -194,55 +533,158 @@ const Services = () => {
   return (
     <ServicesSection id="services">
       <Container>
-        <SectionHeader>
-          <SectionTitle
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            Our Services
-          </SectionTitle>
-          <SectionSubtitle
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            Comprehensive logistics solutions designed to streamline your shipping operations 
-            and deliver exceptional results for your business.
-          </SectionSubtitle>
-        </SectionHeader>
-
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
         >
-          <ServicesGrid>
-            {services.map((service, index) => (
-              <ServiceCard
-                key={index}
-                variants={cardVariants}
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.3 }}
+          <ServicesContent>
+                         <LeftContent>
+                               <MainTitle variants={itemVariants}>
+                  <div className="title-line">Optimize logistics with</div>
+                  <div className="title-line">tech-enabled automation</div>
+                  <div className="highlight-box">AI-Powered</div>
+                </MainTitle>
+                
+                
+                
+                                 <FeaturesContainer variants={itemVariants}>
+                   <FeaturesGrid>
+                    {features.map((feature, index) => (
+                      <FeatureItem
+                        key={index}
+                        variants={itemVariants}
+                        whileHover={{ y: -5 }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        <div className="feature-icon">
+                          <HiCheck />
+                        </div>
+                        <div className="feature-content">
+                          <h4>{feature.title}</h4>
+                          {feature.description && <p>{feature.description}</p>}
+                        </div>
+                      </FeatureItem>
+                    ))}
+                  </FeaturesGrid>
+                </FeaturesContainer>
+              
+              <CTAButton
+                variants={itemVariants}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
               >
-                <ServiceIcon>
-                  {service.icon}
-                </ServiceIcon>
-                <ServiceTitle>{service.title}</ServiceTitle>
-                <ServiceDescription>{service.description}</ServiceDescription>
-                <ServiceFeatures>
-                  {service.features.map((feature, featureIndex) => (
-                    <ServiceFeature key={featureIndex}>
-                      {feature}
-                    </ServiceFeature>
-                  ))}
-                </ServiceFeatures>
-              </ServiceCard>
-            ))}
-          </ServicesGrid>
+                Get Started <HiArrowRight />
+              </CTAButton>
+            </LeftContent>
+            
+            <RightContent>
+              <LaptopContainer variants={laptopVariants}>
+                <Laptop>
+                  <LaptopScreen>
+                    <DashboardHeader>
+                                             <GearIcon
+                         animate={{ rotate: 360 }}
+                         transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+                       >
+                         <HiCog />
+                       </GearIcon>
+                    </DashboardHeader>
+                    
+                    <ShippingLabel
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.5, duration: 0.6 }}
+                    >
+                      <div className="label-header">
+                        <span className="brand-logo">Your Brand Logo</span>
+                        <span className="cod-amount">COD ₹1350</span>
+                      </div>
+                      <div><strong>Deliver To:</strong> [Address Details]</div>
+                      <div className="barcode">AWB: 143263813003738</div>
+                      <div className="item-details">
+                        <strong>Item:</strong> Navy Blue T-shirt<br/>
+                        <strong>SKU:</strong> TSH-001 | <strong>Qty:</strong> 1<br/>
+                        <strong>Amount:</strong> ₹1350
+                      </div>
+                      <div style={{ fontSize: '0.6rem', color: '#6b7280', marginTop: '0.5rem' }}>
+                        Powered by Ship Byte
+                      </div>
+                    </ShippingLabel>
+                    
+                    <DashboardCards>
+                      <DashboardCard
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.7, duration: 0.6 }}
+                      >
+                        <div className="card-icon">
+                          <HiPrinter />
+                        </div>
+                        <div>Print Labels</div>
+                      </DashboardCard>
+                      <DashboardCard
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.8, duration: 0.6 }}
+                      >
+                                               <div className="card-icon">
+                         <HiClipboardList />
+                       </div>
+                        <div>Create Order</div>
+                      </DashboardCard>
+                    </DashboardCards>
+                    
+                    <DashboardList
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.9, duration: 0.6 }}
+                    >
+                      <div className="list-header">Upcoming Pickups</div>
+                      <div className="list-item">
+                        <span>📦</span>
+                        <span>Jan 30th, 2024</span>
+                      </div>
+                      <div className="list-item">
+                        <span>🚚</span>
+                        <span>Jan 31st, 2024</span>
+                      </div>
+                    </DashboardList>
+                  </LaptopScreen>
+                </Laptop>
+              </LaptopContainer>
+              
+              <FloatingElements>
+                <FloatingCard
+                  variants={floatingVariants}
+                  animate={{ y: [-10, 10, -10] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  <div style={{ fontWeight: 'bold', marginBottom: '0.5rem' }}>📊 Analytics</div>
+                  <div style={{ fontSize: '0.7rem', color: '#6b7280' }}>Real-time insights</div>
+                </FloatingCard>
+                
+                <FloatingCard
+                  variants={floatingVariants}
+                  animate={{ y: [10, -10, 10] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                >
+                  <div style={{ fontWeight: 'bold', marginBottom: '0.5rem' }}>🚀 Automation</div>
+                  <div style={{ fontSize: '0.7rem', color: '#6b7280' }}>Smart workflows</div>
+                </FloatingCard>
+                
+                <FloatingCard
+                  variants={floatingVariants}
+                  animate={{ y: [-5, 15, -5] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+                >
+                  <div style={{ fontWeight: 'bold', marginBottom: '0.5rem' }}>📦 Tracking</div>
+                  <div style={{ fontSize: '0.7rem', color: '#6b7280' }}>Live updates</div>
+                </FloatingCard>
+              </FloatingElements>
+            </RightContent>
+          </ServicesContent>
         </motion.div>
       </Container>
     </ServicesSection>

@@ -13,9 +13,9 @@ A modern, animated React.js website for Freight Byte, a technology-driven logist
 ## 🎨 Design Inspiration
 
 This project draws inspiration from:
-- Modern logistics platform
-- International shipping solutions
-- E-commerce logistics
+- [ShipRocket](https://www.shiprocket.in/) - Modern logistics platform
+- [ShipGlobal](https://shipglobal.in/) - International shipping solutions
+- [ShipYaari](https://www.shipyaari.com/) - E-commerce logistics
 
 ## 🛠️ Technologies Used
 
