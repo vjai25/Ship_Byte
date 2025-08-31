@@ -2,10 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
 import styled from 'styled-components';
 import { 
-  HiTruck, HiGlobeAlt, HiCheck, HiArrowDown, 
+  HiTruck, HiGlobeAlt, HiCheck, HiArrowDown,
   HiCube, HiLocationMarker, HiCurrencyDollar, 
   HiClock, HiShieldCheck, HiLightningBolt, HiStar,
-  HiPaperAirplane, HiCreditCard, HiDocumentText
+  HiPaperAirplane, HiCreditCard, HiDocumentText,
+  HiUserGroup, HiUsers, HiCog, HiChartPie, HiArrowRight, HiGlobe
 } from 'react-icons/hi';
 
 const HeroSection = styled.section`
@@ -546,13 +547,6 @@ const CardIcon = styled.div`
   }
 `;
 
-const CardTitle = styled.h3`
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 0.5rem;
-`;
-
 const CardText = styled.p`
   font-size: 0.875rem;
   color: var(--text-secondary);
@@ -704,6 +698,138 @@ const GradientOrb = styled(motion.div)`
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+  }
+`;
+
+const BusinessExpansionSection = styled.section`
+  padding: 6rem 2rem;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  position: relative;
+  overflow: hidden;
+`;
+
+const BusinessContainer = styled.div`
+  max-width: 1200px;
+  margin: 0 auto;
+`;
+
+const BusinessHeader = styled.div`
+  text-align: center;
+  margin-bottom: 4rem;
+`;
+
+const BusinessTitle = styled(motion.h2)`
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, var(--text-primary) 0%, var(--primary-color) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+`;
+
+const BusinessSubtitle = styled(motion.p)`
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.7;
+`;
+
+const BusinessCards = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+`;
+
+const BusinessCard = styled(motion.div)`
+  background: white;
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  }
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: ${props => props.color};
+    opacity: 0.8;
+  }
+`;
+
+const CardNumber = styled.div`
+  width: 50px;
+  height: 50px;
+  background: ${props => props.color};
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  color: white;
+  font-weight: 700;
+  font-size: 1.25rem;
+  border: 3px solid white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+`;
+
+const CardTitle = styled.h3`
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+`;
+
+const CardDescription = styled.p`
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  font-size: 1rem;
+`;
+
+const CardIllustration = styled.div`
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  
+  svg {
+    width: 80px;
+    height: 80px;
+    color: ${props => props.color};
+  }
+`;
+
+const FloatingIcon = styled(motion.div)`
+  position: absolute;
+  font-size: 1.5rem;
+  color: ${props => props.color};
+  opacity: 0.7;
+  
+  &:nth-child(1) { top: 20%; left: 20%; animation: float 3s ease-in-out infinite; }
+  &:nth-child(2) { top: 30%; right: 25%; animation: float 3s ease-in-out infinite 1s; }
+  &:nth-child(3) { bottom: 30%; left: 30%; animation: float 3s ease-in-out infinite 2s; }
+  &:nth-child(4) { bottom: 20%; right: 20%; animation: float 3s ease-in-out infinite 0.5s; }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
   }
 `;
 
@@ -934,238 +1060,365 @@ const Hero = () => {
     document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const businessCards = [
+    {
+      number: 1,
+      title: "Smart Cross-Border Solutions",
+      description: "Contrary to popular belief, Lorem Ipsum is not simply random text.",
+      color: "#8b5cf6",
+      icon: <HiGlobeAlt />,
+      floatingIcons: [
+        <HiTruck key="truck" />,
+        <HiLocationMarker key="location" />,
+        <HiCurrencyDollar key="currency" />,
+        <HiClock key="clock" />
+      ]
+    },
+    {
+      number: 2,
+      title: "Global Network Access",
+      description: "Contrary to popular belief, Lorem Ipsum is not simply random text.",
+      color: "#f59e0b",
+      icon: <HiUserGroup />,
+      floatingIcons: [
+        <HiGlobe key="globe" />,
+        <HiUsers key="users" />,
+        <HiStar key="star" />,
+        <HiPaperAirplane key="airplane" />
+      ]
+    },
+    {
+      number: 3,
+      title: "Seamless Integration",
+      description: "Contrary to popular belief, Lorem Ipsum is not simply random text.",
+      color: "#ef4444",
+      icon: <HiCog />,
+      floatingIcons: [
+        <HiCreditCard key="card" />,
+        <HiDocumentText key="document" />,
+        <HiChartPie key="chart" />,
+        <HiArrowRight key="arrow" />
+      ]
+    }
+  ];
+
+  const businessCardVariants = {
+    hidden: { opacity: 0, y: 50, scale: 0.9 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        duration: 0.6,
+        ease: "easeOut"
+      }
+    }
+  };
+
+  const businessContainerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2
+      }
+    }
+  };
+
   return (
-    <HeroSection id="home">
-      <AnimatedBackground>
-        <GradientOrb
-          variants={gradientOrbVariants}
-          animate="animate"
-        />
-        <GradientOrb
-          variants={gradientOrbVariants}
-          animate="animate"
-          style={{ animationDelay: '2s' }}
-        />
-        <GradientOrb
-          variants={gradientOrbVariants}
-          animate="animate"
-          style={{ animationDelay: '4s' }}
-        />
-      </AnimatedBackground>
-      
-      <BackgroundElements>
-        {Array.from({ length: 20 }, (_, i) => (
-          <Particle
-            key={i}
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              width: `${Math.random() * 3 + 2}px`,
-              height: `${Math.random() * 3 + 2}px`
-            }}
-            variants={particleVariants}
+    <>
+      <HeroSection id="home">
+        <AnimatedBackground>
+          <GradientOrb
+            variants={gradientOrbVariants}
             animate="animate"
-            transition={{ delay: Math.random() * 4 }}
           />
-        ))}
+          <GradientOrb
+            variants={gradientOrbVariants}
+            animate="animate"
+            style={{ animationDelay: '2s' }}
+          />
+          <GradientOrb
+            variants={gradientOrbVariants}
+            animate="animate"
+            style={{ animationDelay: '4s' }}
+          />
+        </AnimatedBackground>
         
-        <FloatingShape
-          variants={floatVariants}
-          animate="animate"
-        />
-        <FloatingShape
-          variants={floatVariants}
-          animate="animate"
-          style={{ animationDelay: '1s' }}
-        />
-        <FloatingShape
-          variants={floatVariants}
-          animate="animate"
-          style={{ animationDelay: '2s' }}
-        />
-      </BackgroundElements>
-      
-      <HeroContainer>
-        <HeroContent>
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            <HeroTitle variants={itemVariants}>
-              International Shipping for
-              <br />
-              <motion.span
-                key={currentPlatformIndex}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.3 }}
-                style={{ 
-                  color: 'var(--primary-color)',
-                  fontWeight: 'bold'
-                }}
-              >
-                {displayText}
+        <BackgroundElements>
+          {Array.from({ length: 20 }, (_, i) => (
+            <Particle
+              key={i}
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+                width: `${Math.random() * 3 + 2}px`,
+                height: `${Math.random() * 3 + 2}px`
+              }}
+              variants={particleVariants}
+              animate="animate"
+              transition={{ delay: Math.random() * 4 }}
+            />
+          ))}
+          
+          <FloatingShape
+            variants={floatVariants}
+            animate="animate"
+          />
+          <FloatingShape
+            variants={floatVariants}
+            animate="animate"
+            style={{ animationDelay: '1s' }}
+          />
+          <FloatingShape
+            variants={floatVariants}
+            animate="animate"
+            style={{ animationDelay: '2s' }}
+          />
+        </BackgroundElements>
+        
+        <HeroContainer>
+          <HeroContent>
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
+            >
+              <HeroTitle variants={itemVariants}>
+                International Shipping for
+                <br />
                 <motion.span
-                  animate={{ opacity: [1, 0, 1] }}
-                  transition={{ duration: 1, repeat: Infinity }}
+                  key={currentPlatformIndex}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.3 }}
                   style={{ 
                     color: 'var(--primary-color)',
-                    marginLeft: '2px'
+                    fontWeight: 'bold'
                   }}
                 >
-                  |
-                </motion.span>
-              </motion.span>
-            </HeroTitle>
-       
-            <HeroButtons variants={itemVariants}>
-              <PrimaryButton
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                Start Shipping Today
-              </PrimaryButton>
-              <SecondaryButton
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                Watch Demo
-              </SecondaryButton>
-            </HeroButtons>
-          </motion.div>
-        </HeroContent>
-        
-        <HeroVisual
-          style={{
-            transformStyle: 'preserve-3d',
-            perspective: 1000
-          }}
-        >
-          <CarouselContainer>
-            <AnimatePresence mode="wait">
-              <CarouselSlide
-                key={currentSlide}
-                variants={carouselVariants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                style={{
-                  background: carouselData[currentSlide].gradient,
-                  rotateX,
-                  rotateY,
-                  transformStyle: 'preserve-3d'
-                }}
-              >
-                <CarouselContent>
-                  <CarouselIcon
-                    animate={{ 
-                      y: [0, -10, 0],
-                      rotate: [0, 5, 0]
-                    }}
-                    transition={{
-                      duration: 3,
-                      repeat: Infinity,
-                      ease: "easeInOut"
+                  {displayText}
+                  <motion.span
+                    animate={{ opacity: [1, 0, 1] }}
+                    transition={{ duration: 1, repeat: Infinity }}
+                    style={{ 
+                      color: 'var(--primary-color)',
+                      marginLeft: '2px'
                     }}
                   >
-                    {carouselData[currentSlide].icon}
-                  </CarouselIcon>
-                  <CarouselTitle>{carouselData[currentSlide].title}</CarouselTitle>
-                  <CarouselDescription>{carouselData[currentSlide].description}</CarouselDescription>
-                </CarouselContent>
-              </CarouselSlide>
-            </AnimatePresence>
-            
-            <CarouselArrow
-              onClick={prevSlide}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-            >
-              ←
-            </CarouselArrow>
-            
-            <CarouselArrow
-              onClick={nextSlide}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-            >
-              →
-            </CarouselArrow>
-          </CarouselContainer>
+                    |
+                  </motion.span>
+                </motion.span>
+              </HeroTitle>
+         
+              <HeroButtons variants={itemVariants}>
+                <PrimaryButton
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  Start Shipping Today
+                </PrimaryButton>
+                <SecondaryButton
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  Watch Demo
+                </SecondaryButton>
+              </HeroButtons>
+            </motion.div>
+          </HeroContent>
           
-          <CarouselControls>
-            {carouselData.map((_, index) => (
-              <CarouselDot
-                key={index}
-                active={index === currentSlide}
-                onClick={() => goToSlide(index)}
-                whileHover={{ scale: 1.2 }}
+          <HeroVisual
+            style={{
+              transformStyle: 'preserve-3d',
+              perspective: 1000
+            }}
+          >
+            <CarouselContainer>
+              <AnimatePresence mode="wait">
+                <CarouselSlide
+                  key={currentSlide}
+                  variants={carouselVariants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  style={{
+                    background: carouselData[currentSlide].gradient,
+                    rotateX,
+                    rotateY,
+                    transformStyle: 'preserve-3d'
+                  }}
+                >
+                  <CarouselContent>
+                    <CarouselIcon
+                      animate={{ 
+                        y: [0, -10, 0],
+                        rotate: [0, 5, 0]
+                      }}
+                      transition={{
+                        duration: 3,
+                        repeat: Infinity,
+                        ease: "easeInOut"
+                      }}
+                    >
+                      {carouselData[currentSlide].icon}
+                    </CarouselIcon>
+                    <CarouselTitle>{carouselData[currentSlide].title}</CarouselTitle>
+                    <CarouselDescription>{carouselData[currentSlide].description}</CarouselDescription>
+                  </CarouselContent>
+                </CarouselSlide>
+              </AnimatePresence>
+              
+              <CarouselArrow
+                onClick={prevSlide}
+                whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
-              />
-            ))}
-          </CarouselControls>
-          
-          {/* <FloatingCard
-            initial={{ opacity: 0, x: -50, scale: 0.8 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            transition={{ delay: 0.5, duration: 0.6 }}
-            variants={floatVariants}
-            whileHover={{ scale: 1.1, rotate: 0 }}
-          >
-            <CardIcon>
-              <HiGlobeAlt />
-            </CardIcon>
-            <CardTitle>Global Reach</CardTitle>
-            <CardText>Ship to 200+ countries</CardText>
-          </FloatingCard>
-          
-          <FloatingCard
-            initial={{ opacity: 0, x: 50, scale: 0.8 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            transition={{ delay: 0.7, duration: 0.6 }}
-            variants={floatVariants}
-            style={{ animationDelay: '1s' }}
-            whileHover={{ scale: 1.1, rotate: 0 }}
-          >
-            <CardIcon>
-              <HiCheck />
-            </CardIcon>
-            <CardTitle>Secure Shipping</CardTitle>
-            <CardText>100% insured delivery</CardText>
-          </FloatingCard>
-          
-          <FloatingCard
-            initial={{ opacity: 0, y: 50, scale: 0.8 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            whileHover={{ scale: 1.1, rotate: 0 }}
-          >
-            <CardIcon>
-              <HiClock />
-            </CardIcon>
-            <CardTitle>Fast Delivery</CardTitle>
-            <CardText>Same day pickup</CardTitle>
-          </FloatingCard> */}
-        </HeroVisual>
-      </HeroContainer>
-      
-      <ScrollIndicator
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.5, duration: 0.6 }}
-        onClick={scrollToNext}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-      >
-        <ScrollText>Scroll to explore</ScrollText>
-        <motion.div
-          animate={{ y: [0, 5, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
+              >
+                ←
+              </CarouselArrow>
+              
+              <CarouselArrow
+                onClick={nextSlide}
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                →
+              </CarouselArrow>
+            </CarouselContainer>
+            
+            <CarouselControls>
+              {carouselData.map((_, index) => (
+                <CarouselDot
+                  key={index}
+                  active={index === currentSlide}
+                  onClick={() => goToSlide(index)}
+                  whileHover={{ scale: 1.2 }}
+                  whileTap={{ scale: 0.9 }}
+                />
+              ))}
+            </CarouselControls>
+            
+            {/* <FloatingCard
+              initial={{ opacity: 0, x: -50, scale: 0.8 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              transition={{ delay: 0.5, duration: 0.6 }}
+              variants={floatVariants}
+              whileHover={{ scale: 1.1, rotate: 0 }}
+            >
+              <CardIcon>
+                <HiGlobeAlt />
+              </CardIcon>
+              <CardTitle>Global Reach</CardTitle>
+              <CardText>Ship to 200+ countries</CardText>
+            </FloatingCard>
+            
+            <FloatingCard
+              initial={{ opacity: 0, x: 50, scale: 0.8 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              transition={{ delay: 0.7, duration: 0.6 }}
+              variants={floatVariants}
+              style={{ animationDelay: '1s' }}
+              whileHover={{ scale: 1.1, rotate: 0 }}
+            >
+              <CardIcon>
+                <HiCheck />
+              </CardIcon>
+              <CardTitle>Secure Shipping</CardTitle>
+              <CardText>100% insured delivery</CardText>
+            </FloatingCard>
+            
+            <FloatingCard
+              initial={{ opacity: 0, y: 50, scale: 0.8 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              whileHover={{ scale: 1.1, rotate: 0 }}
+            >
+              <CardIcon>
+                <HiClock />
+              </CardIcon>
+              <CardTitle>Fast Delivery</CardTitle>
+              <CardText>Same day pickup</CardTitle>
+            </FloatingCard> */}
+          </HeroVisual>
+        </HeroContainer>
+        
+        <ScrollIndicator
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.5, duration: 0.6 }}
+          onClick={scrollToNext}
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
         >
-          <HiArrowDown />
-        </motion.div>
-      </ScrollIndicator>
-    </HeroSection>
+          <ScrollText>Scroll to explore</ScrollText>
+          <motion.div
+            animate={{ y: [0, 5, 0] }}
+            transition={{ duration: 2, repeat: Infinity }}
+          >
+            <HiArrowDown />
+          </motion.div>
+        </ScrollIndicator>
+      </HeroSection>
+
+      <BusinessExpansionSection>
+        <BusinessContainer>
+          <BusinessHeader>
+            <BusinessTitle
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+            >
+              Expand your business worldwide
+            </BusinessTitle>
+            <BusinessSubtitle
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
+              effortlessly with Freight Byte's smart cross-border shipping solutions. Whether you're a startup, growing e-commerce store, or a large corporation, we make international shipping simple, fast, and reliable.
+            </BusinessSubtitle>
+          </BusinessHeader>
+
+          <motion.div
+            variants={businessContainerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+          >
+            <BusinessCards>
+              {businessCards.map((card, index) => (
+                <BusinessCard
+                  key={index}
+                  variants={businessCardVariants}
+                  color={card.color}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <CardNumber color={card.color}>{card.number}</CardNumber>
+                  <CardTitle>{card.title}</CardTitle>
+                  <CardDescription>{card.description}</CardDescription>
+                  <CardIllustration color={card.color}>
+                    {card.icon}
+                    {card.floatingIcons.map((icon, iconIndex) => (
+                      <FloatingIcon
+                        key={iconIndex}
+                        color={card.color}
+                        initial={{ opacity: 0, scale: 0 }}
+                        animate={{ opacity: 0.7, scale: 1 }}
+                        transition={{ delay: index * 0.2 + iconIndex * 0.1 }}
+                      >
+                        {icon}
+                      </FloatingIcon>
+                    ))}
+                  </CardIllustration>
+                </BusinessCard>
+              ))}
+            </BusinessCards>
+          </motion.div>
+        </BusinessContainer>
+      </BusinessExpansionSection>
+    </>
   );
 };
 
