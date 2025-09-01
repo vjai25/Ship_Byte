@@ -702,7 +702,7 @@ const GradientOrb = styled(motion.div)`
 `;
 
 const BusinessExpansionSection = styled.section`
-  padding: 6rem 2rem;
+  padding: 4rem 2rem;
   background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
   position: relative;
   overflow: hidden;
@@ -715,7 +715,7 @@ const BusinessContainer = styled.div`
 
 const BusinessHeader = styled.div`
   text-align: center;
-  margin-bottom: 4rem;
+  margin-bottom: 2.5rem;
 `;
 
 const BusinessTitle = styled(motion.h2)`
@@ -740,14 +740,14 @@ const BusinessSubtitle = styled(motion.p)`
 const BusinessCards = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 2rem;
-  margin-top: 3rem;
+  gap: 1.5rem;
+  margin-top: 2rem;
 `;
 
 const BusinessCard = styled(motion.div)`
   background: white;
   border-radius: 24px;
-  padding: 2.5rem 2rem;
+  padding: 2rem 1.5rem;
   text-align: center;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   border: 1px solid rgba(0, 0, 0, 0.05);
@@ -773,45 +773,45 @@ const BusinessCard = styled(motion.div)`
 `;
 
 const CardNumber = styled.div`
-  width: 50px;
-  height: 50px;
+  width: 45px;
+  height: 45px;
   background: ${props => props.color};
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 1.5rem;
+  margin: 0 auto 1rem;
   color: white;
   font-weight: 700;
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   border: 3px solid white;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 `;
 
 const CardTitle = styled.h3`
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 `;
 
 const CardDescription = styled.p`
   color: var(--text-secondary);
   line-height: 1.6;
-  margin-bottom: 2rem;
-  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
 `;
 
 const CardIllustration = styled.div`
-  height: 120px;
+  height: 100px;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   
   svg {
-    width: 80px;
-    height: 80px;
+    width: 70px;
+    height: 70px;
     color: ${props => props.color};
   }
 `;
